@@ -127,19 +127,19 @@
     {
       id: "cita",
       es: { q: "¿Necesito cita?", a: "Sí, la oficina atiende solo por cita. Llame o envíe un mensaje de texto al 561-632-3671, o envíe un mensaje en la página de inicio." },
-      en: { q: "Do I need an appointment?", a: "Yes. The office is by appointment only. Call or text us at 561-632-3671, or send a message on the Spanish homepage form." },
+      en: { q: "Do I need an appointment?", a: "Yes. The office is by appointment only. Call or text us at 561-632-3671, or send a message with our contact form." },
       keys: [["necesito cita", 9], ["necesito una cita", 9], ["agendo una cita", 9], ["agendar", 8], ["agendar cita", 9], ["una cita", 7], ["cita", 6], ["citas", 6], ["reservar", 6], ["appointment", 8], ["appointments", 8], ["schedule", 7], ["book", 5], ["make an appointment", 9]]
     },
     {
       id: "agendar",
       es: { q: "¿Cómo agendo una cita?", a: "La oficina atiende solo por cita. Llame o envíe un mensaje de texto al 561-632-3671, o envíe un mensaje en la página de inicio." },
-      en: { q: "How do I schedule an appointment?", a: "The office is by appointment only. Call or text us at 561-632-3671, or send a message on the Spanish homepage form." },
+      en: { q: "How do I schedule an appointment?", a: "The office is by appointment only. Call or text us at 561-632-3671, or send a message with our contact form." },
       keys: [["como agendo", 30], ["como agendar", 30], ["como hago una cita", 30], ["como hago cita", 30], ["como pido una cita", 30], ["como saco una cita", 30], ["como reservo", 30], ["como puedo agendar", 30], ["como solicito una cita", 30], ["how do i schedule", 30], ["how do i make an appointment", 30], ["how do i book", 30], ["how to schedule", 30], ["how can i schedule", 30], ["how can i make an appointment", 30], ["how do i set up", 30]]
     },
     {
       id: "sincita",
       es: { q: "¿Puedo llegar sin cita?", a: "No. La oficina atiende solo por cita. Llame o envíe un mensaje de texto al 561-632-3671, o envíe un mensaje en la página de inicio." },
-      en: { q: "Can I walk in without an appointment?", a: "No. The office is by appointment only. Call or text us at 561-632-3671, or send a message on the Spanish homepage form." },
+      en: { q: "Can I walk in without an appointment?", a: "No. The office is by appointment only. Call or text us at 561-632-3671, or send a message with our contact form." },
       keys: [["sin cita", 14], ["llegar sin", 12], ["sin una cita", 14], ["walk in", 14], ["walk ins", 14], ["without an appointment", 14], ["without appointment", 14], ["drop in", 12], ["pasar sin", 10], ["sin previo aviso", 10]]
     },
     {
@@ -170,7 +170,7 @@
     {
       id: "telefono",
       es: { q: "¿Cuál es el teléfono?", a: "561-632-3671. También puede enviar un mensaje de texto o enviar un mensaje en la página de inicio." },
-      en: { q: "What is your phone number?", a: "561-632-3671. You can call or text us, or send a message on the Spanish homepage form." },
+      en: { q: "What is your phone number?", a: "561-632-3671. You can call or text us, or send a message with our contact form." },
       keys: [["telefono", 10], ["numero", 7], ["numero de telefono", 11], ["llamar", 7], ["llamarles", 7], ["contactar", 7], ["contacto", 6], ["como los contacto", 10], ["como contacto", 10], ["phone", 9], ["phone number", 11], ["call you", 8], ["call", 5], ["contact", 7], ["reach you", 8], ["number", 6], ["formulario de contacto", 8], ["contact form", 8]]
     },
     {
@@ -217,7 +217,7 @@
   };
   var FALLBACK = {
     es: "No estoy seguro de esa pregunta. Llame o envíe un mensaje de texto al 561-632-3671, o envíe un mensaje en la página de inicio.",
-    en: "I'm not sure about that one. Call or text us at 561-632-3671, or send a message on the Spanish homepage form."
+    en: "I'm not sure about that one. Call or text us at 561-632-3671, or send a message with our contact form."
   };
   var HELLO = {
     es: "¡Hola! ¿En qué le puedo ayudar? Puede preguntarme por nuestros servicios, las citas o la ubicación de la oficina.",
@@ -378,7 +378,7 @@
   var doc = root.document;
   var pageLang = (doc.documentElement.getAttribute("lang") || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es";
   var T = UI[pageLang];
-  var LINK_RE = /(561-632-3671|2393 S Congress Ave, Palm Springs, FL 33406|página de inicio|Spanish homepage form)/g;
+  var LINK_RE = /(561-632-3671|2393 S Congress Ave, Palm Springs, FL 33406|página de inicio|contact form)/g;
   var started = false;
   var rootEl, panel, launcher, log, live, input;
 
@@ -398,7 +398,8 @@
       var a = null;
       if (part === "561-632-3671") { a = el("a", null, part); a.href = TEL; }
       else if (part.indexOf("2393 S Congress") === 0) { a = el("a", null, part); a.href = MAPS; a.target = "_blank"; a.rel = "noopener"; }
-      else if (part === "página de inicio" || part === "Spanish homepage form") { a = el("a", null, part); a.href = "/#contacto"; }
+      else if (part === "página de inicio") { a = el("a", null, part); a.href = "/#contacto"; }
+      else if (part === "contact form") { a = el("a", null, part); a.href = "/en/#contact"; }
       if (a) p.appendChild(a); else p.appendChild(doc.createTextNode(part));
     }
     parent.appendChild(p);
