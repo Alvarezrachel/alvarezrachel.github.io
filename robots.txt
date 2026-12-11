@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://primmigrationhelp.com/sitemap.xml
