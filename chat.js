@@ -84,7 +84,7 @@
     },
     {
       id: "familiar",
-      es: { q: "¿Me ayudan a llenar los formularios de petición familiar?", a: "Sí. Solo ayudamos a preparar los formularios y a organizar los documentos para peticiones familiares. No hacemos nada más en este servicio. No somos abogados y no ofrecemos asesoría legal." },
+      es: { q: "¿Me ayudan a llenar los formularios de petición familiar?", a: "Sí. Solo ayudamos a preparar los formularios y a organizar los documentos para peticiones familiares. No somos abogados y no ofrecemos asesoría legal." },
       en: { q: "Do you help with family petition forms?", a: "We only prepare forms and organize documents for family petitions. It is an administrative support service, not legal advice." },
       links: [["Peticiones Familiares", "Peticiones Familiares", "/peticiones-familiares/"]],
       keys: [["peticion familiar", 9], ["peticiones familiares", 9], ["peticion de familiar", 9], ["petition", 8], ["family petition", 9], ["petitions", 8], ["familiar", 5], ["family", 4], ["i 130", 8], ["i130", 8]]
